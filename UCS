@@ -1,0 +1,22 @@
+import heapq
+def ucs(graph, start, goal):
+    pq = [(0, start, [start])]
+    visited = set()
+    while pq:
+        cost, node, path = heapq.heappop(pq)
+        if node == goal:
+            print("Optimal Path:", path)
+            print("Total Cost:", cost)
+            return
+        if node not in visited:
+            visited.add(node)
+            for n, w in graph[node]:
+                heapq.heappush(pq, (cost + w, n, path + [n]))
+graph = {
+    'S': [('A', 1), ('B', 5)],
+    'A': [('C', 2)],
+    'B': [('C', 1)],
+    'C': [('G', 3)],
+    'G': []
+}
+ucs(graph, 'S', 'G')
